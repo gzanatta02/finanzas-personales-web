@@ -1,0 +1,605 @@
+<!doctype html>
+<html lang="es-AR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#132820">
+<title>Finanzas personales</title>
+<style>
+:root {color-scheme:light;--ink:#172a23;--muted:#52685e;--green:#23634b;--wash:#e4f3e9;--line:#dbe5df;--paper:#fff;--bg:#f4f7f4;--red:#aa4138;font-family:"Segoe UI",system-ui,sans-serif}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font-size:16px}button,input,select{font:inherit}button,select{cursor:pointer}button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid #70b699;outline-offset:2px}button{font-weight:650}button:disabled{opacity:.55;cursor:default}h1,h2,h3,p{margin:0}small,.secondary{color:var(--muted);font-size:.9rem}[hidden]{display:none!important}
+.shell{display:grid;grid-template-columns:240px minmax(0,1fr);min-height:100vh}.rail{background:#142b23;color:#f5fbf7;padding:32px 20px;display:flex;flex-direction:column;gap:28px}.brand{display:flex;gap:12px;align-items:center;padding:0 5px;font-weight:700;font-size:1.1rem}.mark{display:grid;place-items:center;background:#b5e8c9;color:#183b2c;border-radius:12px;width:40px;height:40px;font-size:1.4rem}.rail nav{display:grid;gap:7px}.tab{border:0;background:transparent;color:#d1e5d8;text-align:left;border-radius:9px;padding:12px 13px}.tab[aria-current]{background:#315143;color:white}.rail .secondary{color:#c1d9ca;margin-top:auto;padding:0 6px}
+main{width:min(100%,1280px);margin:auto;padding:36px clamp(18px,4vw,58px);align-self:start}.header,.section-head,.row,.period{display:flex;align-items:center;justify-content:space-between;gap:12px}.header{margin-bottom:23px;flex-wrap:wrap}.header h1{font-size:clamp(1.85rem,4vw,2.65rem);letter-spacing:-.045em;line-height:1.13}.header p{margin-top:8px}.section-head{margin-bottom:16px;flex-wrap:wrap}.section-head h2{font-size:1.17rem}.period{justify-content:start;flex-wrap:wrap;margin-bottom:18px;font-weight:650}.btn{padding:9px 13px;border:1px solid var(--line);border-radius:9px;background:white;color:var(--ink)}.btn:hover{background:var(--wash)}.primary{background:var(--green);color:white;border-color:var(--green)}.primary:hover{background:#194c38}.danger{color:var(--red)}.cards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin-bottom:20px}.card,.panel{background:var(--paper);border:1px solid var(--line);border-radius:15px;padding:19px;min-width:0}.card strong{display:block;font-size:clamp(1.15rem,2.6vw,1.9rem);letter-spacing:-.035em;margin:8px 0 3px;overflow-wrap:anywhere;font-variant-numeric:tabular-nums}.card.feature{background:#e4f3e9;border-color:#c5e3d1}.panel+.panel{margin-top:15px}.grid{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:15px;align-items:start}.grid .panel+.panel{margin-top:0}.row{padding:11px 0;border-top:1px solid #edf1ee;flex-wrap:wrap}.row div:first-child{min-width:100px;overflow-wrap:anywhere}.row strong{font-weight:650}.row small{display:block;margin-top:3px}.amount{font-variant-numeric:tabular-nums;white-space:nowrap}.negative{color:var(--red)}.actions{display:flex;gap:6px;align-items:center;flex-wrap:wrap}.actions button{padding:6px 9px;font-size:.875rem}.badge{display:inline-block;padding:4px 9px;border-radius:16px;background:var(--wash);color:#295644;font-size:.85rem}.bar{width:100%;height:7px;accent-color:var(--green);appearance:none;border:0;border-radius:10px;overflow:hidden;margin-top:8px}.bar::-webkit-progress-bar{background:#e5ede7}.bar::-webkit-progress-value{background:#509473}.bar::-moz-progress-bar{background:#509473}.note{padding:13px 0;color:var(--muted)}.toolbar{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:14px}.wide{width:100%}
+dialog{border:1px solid var(--line);border-radius:16px;width:min(94vw,540px);max-height:88vh;padding:22px;color:var(--ink)}dialog::backdrop{background:#152b22aa}dialog h2{font-size:1.35rem;margin-bottom:15px}form .fields{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:13px}label{display:grid;gap:5px;font-size:.9rem;font-weight:650}input,select{background:white;color:var(--ink);border:1px solid #abc0b4;border-radius:8px;padding:9px;width:100%;min-width:0}.check{display:flex;align-items:center;gap:8px}.check input{width:18px;height:18px;accent-color:var(--green);flex:none}.form-footer{display:flex;justify-content:end;gap:8px;margin-top:16px}.error{color:var(--red);margin-top:10px}.notice{border:1px solid #ddce9a;border-radius:10px;background:#fbf3d8;padding:10px 14px;margin-bottom:14px}
+@media(max-width:850px){.shell{display:block}.rail{padding:13px 16px;gap:12px}.rail nav{display:flex;overflow:auto;gap:3px}.tab{white-space:nowrap;padding:8px 10px}.rail .secondary{display:none}.mark{width:33px;height:33px}main{padding-top:24px}}
+@media(max-width:600px){.cards,.grid{grid-template-columns:1fr}.card{padding:13px 16px}.card strong{font-size:1.55rem}.grid .panel+.panel{margin-top:0}.header{align-items:flex-start}.btn{min-height:38px}}
+.portal-locked nav,.portal-locked .rail .secondary{display:none}
+.auth-panel{max-width:490px;margin:6vh auto;padding:25px}.auth-panel h1{margin-bottom:10px}
+.auth-panel form,.account-tools{display:grid;gap:12px}.auth-panel form{margin-top:16px}
+.sync-tools{display:flex;gap:8px;flex-wrap:wrap;align-items:end;margin-bottom:15px}.sync-tools .actions{margin-left:auto}
+.account-tools label{max-width:410px}.account-tools .actions{justify-content:start}.account-tools>.row{overflow-wrap:anywhere}
+.auth-status{min-height:1.5em}.sync-banner{margin:0 0 14px}
+</style>
+</head>
+<body class="">
+<div class="shell">
+  <aside class="rail">
+    <div class="brand"><span class="mark" aria-hidden="true">$</span> Finanzas personales</div>
+    <nav id="nav" aria-label="Secciones">
+      <button class="tab" data-view="dashboard">Resumen</button>
+      <button class="tab" data-view="movements">Movimientos</button>
+      <button class="tab" data-view="accounts">Cuentas</button>
+      <button class="tab" data-view="goals">Metas</button>
+    </nav>
+    <p class="secondary" id="storage-label">Vista local · Pesos argentinos</p>
+  </aside>
+  <main id="app"></main>
+</div>
+<dialog id="editor" aria-labelledby="dialog-title"></dialog>
+<script>
+"use strict";
+const STORAGE = "finanzas-personales-v1";
+const expectsCloud = document.body.classList.contains("portal-locked");
+const moneyFormatter = new Intl.NumberFormat("es-AR", {style:"currency",currency:"ARS"});
+const monthFormatter = new Intl.DateTimeFormat("es-AR", {month:"long",year:"numeric",timeZone:"UTC"});
+const salaries = ["Sueldo principal", "Segundo sueldo", "Otro sueldo"];
+const accountTypes = ["Banco", "Billetera virtual", "Efectivo", "Otro"];
+const commonAccounts = ["Banco Nación","Banco Provincia","BBVA","Galicia","Hipotecario",
+  "Macro","Santander","ICBC","Patagonia","Mercado Pago","Ualá","Naranja X","Cuenta DNI","Personal Pay","Efectivo"];
+const categories = ["Alimentación","Hogar","Servicios","Transporte","Combustible","Salud","Educación","Ocio","Otros"];
+const cardNetworks = {visa:"Visa",mastercard:"Mastercard"};
+const kinds = {
+  salary:"Sueldo mensual", extra:"Otro ingreso", expense:"Gasto puntual",
+  recurring:"Gasto mensual", installment:"Compra en cuotas", transfer:"Transferencia"
+};
+const incomeKinds = new Set(["salary", "extra"]);
+const recurringKinds = new Set(["salary", "recurring"]);
+const clean = () => ({
+  accounts:[], plans:[], posted:{}, goals:[], spaces:[{id:"personal",name:"Personal"}]
+});
+const esc = value => String(value ?? "").replace(/[&<>"']/g, char =>
+  ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[char]));
+const money = cents => moneyFormatter.format(cents / 100);
+const uid = () => crypto.randomUUID();
+const localDate = (date = new Date()) =>
+  [date.getFullYear(), String(date.getMonth() + 1).padStart(2,"0"), String(date.getDate()).padStart(2,"0")].join("-");
+const monthOf = date => date.slice(0,7);
+const monthLabel = month => monthFormatter.format(new Date(month + "-01T00:00:00Z"));
+function shiftMonth(month, delta) {
+  const [year, number] = month.split("-").map(Number);
+  const shifted = new Date(Date.UTC(year, number - 1 + delta, 1));
+  return shifted.toISOString().slice(0,7);
+}
+function scheduledDate(month, template) {
+  const [year, number] = month.split("-").map(Number);
+  const lastDay = new Date(Date.UTC(year, number, 0)).getUTCDate();
+  return month + "-" + String(Math.min(lastDay, Number(template.slice(8)))).padStart(2,"0");
+}
+function monthDistance(from, to) {
+  const [fromYear, fromMonth] = from.split("-").map(Number);
+  const [toYear, toMonth] = to.split("-").map(Number);
+  return (toYear - fromYear) * 12 + toMonth - fromMonth;
+}
+function cardsFor(account) {
+  if (account?.type !== "Banco") return [];
+  return account.cards ?? Object.keys(cardNetworks);
+}
+function settlementDetails(plan, posted) {
+  return {
+    account:posted?.account ?? plan.account,
+    card:posted ? posted.card ?? "" : plan.card ?? "",
+    cardAccount:posted ? posted.cardAccount ?? "" : plan.card ? plan.account : ""
+  };
+}
+function buildMonth(data, space, month) {
+  const planned = data.plans.filter(plan => plan.space === space &&
+    (plan.kind !== "transfer" || monthOf(plan.date) === month)).flatMap(plan => {
+    const offset = monthDistance(monthOf(plan.date), month);
+    const repeats = recurringKinds.has(plan.kind);
+    const count = plan.kind === "installment" ? plan.count : 1;
+    if (offset < 0 || (!repeats && offset >= count) ||
+        (plan.end && month > plan.end)) return [];
+    const key = plan.id + "/" + month;
+    const posted = data.posted[key];
+    if (posted && monthOf(posted.date) !== month) return [];
+    return [{
+      ...plan, key, number:offset + 1,
+      date:posted?.date ?? scheduledDate(month, plan.date),
+      amount:posted?.amount ?? plan.amount, ...settlementDetails(plan,posted), posted:Boolean(posted)
+    }];
+  });
+  for (const [key, posted] of Object.entries(data.posted)) {
+    if (monthOf(posted.date) !== month || key.endsWith("/" + month)) continue;
+    const plan = data.plans.find(item => item.id === key.split("/")[0]);
+    if (!plan || plan.space !== space) continue;
+    planned.push({...plan,key,date:posted.date,amount:posted.amount,...settlementDetails(plan,posted),posted:true,
+      number:monthDistance(monthOf(plan.date),key.split("/")[1]) + 1});
+  }
+  return planned.sort((left,right) => left.date.localeCompare(right.date) || left.name.localeCompare(right.name));
+}
+function totalsFor(rows) {
+  const total = {income:0, expense:0, pendingIncome:0, pendingExpense:0};
+  for (const row of rows) {
+    if (row.kind === "transfer") continue;
+    const isIncome = incomeKinds.has(row.kind);
+    total[isIncome ? "income" : "expense"] += row.amount;
+    if (!row.posted) total[isIncome ? "pendingIncome" : "pendingExpense"] += row.amount;
+  }
+  return total;
+}
+function accountBalance(data, account) {
+  let balance = account.opening;
+  for (const [key, entry] of Object.entries(data.posted)) {
+    if (entry.date > localDate()) continue;
+    const plan = data.plans.find(item => item.id === key.split("/")[0]);
+    if (!plan) continue;
+    if ((entry.account ?? plan.account) === account.id) {
+      balance += (incomeKinds.has(plan.kind) ? 1 : -1) * entry.amount;
+    }
+    if (plan.kind === "transfer" && plan.destination === account.id) balance += entry.amount;
+  }
+  return balance;
+}
+let data = clean();
+let warning = "";
+try {
+  const saved = expectsCloud ? null : localStorage.getItem(STORAGE);
+  if (saved) data = JSON.parse(saved);
+} catch {
+  warning = "No se pudo abrir el almacenamiento de este navegador. Trabajá con datos de prueba.";
+}
+let view = "dashboard";
+let selectedMonth = monthOf(localDate());
+let space = "personal";
+let filter = "all";
+let cloud = null;
+const app = document.getElementById("app");
+const editor = document.getElementById("editor");
+const getSpace = () => data.spaces.find(item => item.id === space);
+const getAccounts = () => data.accounts.filter(account => account.space === space);
+const getRows = () => buildMonth(data, space, selectedMonth);
+const accountName = id => data.accounts.find(item => item.id === id)?.name ?? "";
+const datalist = (id, values) => '<datalist id="' + id + '">' +
+  values.map(value => '<option value="' + esc(value) + '"></option>').join("") + '</datalist>';
+async function save() {
+  if (cloud) return cloud.save(space,data);
+  try {
+    localStorage.setItem(STORAGE, JSON.stringify(data));
+  } catch {
+    warning = "Los cambios quedaron en esta sesión. El navegador no permitió guardarlos.";
+  }
+  render();
+  return true;
+}
+function action(label, name, id = "", extra = "") {
+  return '<button class="btn ' + extra + '" data-action="' + name + '" data-id="' + esc(id) + '">' + esc(label) + '</button>';
+}
+function header(title, subtitle, button = "") {
+  return '<header class="header"><div><h1>' + title + '</h1><p class="secondary">' + subtitle +
+    '</p></div><div class="actions">' + button + '</div></header>';
+}
+function period() {
+  return '<div class="period">' + action("‹", "previous") +
+    '<label>Mes de pago <input id="period" type="month" value="' + selectedMonth + '"></label>' +
+    action("›", "next") + action("Hoy", "today") + '</div>';
+}
+function card(label, amount, note, feature = false) {
+  return '<section class="card ' + (feature ? "feature" : "") + '">' + label +
+    '<strong class="' + (amount < 0 ? "negative" : "") + '">' + money(amount) +
+    '</strong><small>' + note + '</small></section>';
+}
+function panel(title, content, button = "") {
+  return '<section class="panel"><div class="section-head"><h2>' + title + '</h2>' +
+    button + '</div>' + content + '</section>';
+}
+function rowLabel(row) {
+  return esc(row.name) + (row.kind === "installment" ? " · " + row.number + "/" + row.count :
+    row.cardCash ? " · Al contado" : "");
+}
+function financialRow(row, controls = false) {
+  const label = rowLabel(row);
+  const place = accountName(row.account);
+  const issuer = accountName(row.cardAccount);
+  const bankAccount = data.accounts.find(account => account.id === row.account)?.type === "Banco";
+  const payment = row.card ? [issuer, cardNetworks[row.card] + " crédito",
+    row.posted && row.account !== row.cardAccount && place ? "Pagado desde " + place : ""].filter(Boolean).join(" · ") :
+    [place,bankAccount && !incomeKinds.has(row.kind) && row.kind !== "transfer" ? "Cuenta bancaria" : ""].filter(Boolean).join(" · ");
+  const destination = accountName(row.destination);
+  const status = row.posted ? (incomeKinds.has(row.kind) ? "Cobrado" : row.card ? "Pagado" : "Confirmado") : "Pendiente";
+  const paymentButton = row.posted ? action("Revertir", "revert", row.key) :
+    action(row.card ? "Registrar pago" : "Confirmar", "confirm", row.key);
+  const editLabel = row.kind === "installment" || recurringKinds.has(row.kind) ? "Editar serie" : "Editar";
+  const buttons = controls ? (row.cardCash ? "" : paymentButton) + action(editLabel, "edit-plan", row.id) : "";
+  return '<div class="row"><div><strong>' + label + '</strong><small>' + esc(row.date) +
+    ' · ' + status + (payment ? " · " + esc(payment) : "") +
+    (destination ? " → " + esc(destination) : "") + (row.category ? " · " + esc(row.category) : "") +
+    (row.consumed ? " · Consumo " + esc(row.consumed) : "") + '</small></div><div class="actions"><span class="amount">' +
+    money(row.amount) + '</span>' + buttons + '</div></div>';
+}
+function renderDashboard() {
+  const rows = getRows();
+  const totals = totalsFor(rows);
+  const real = getAccounts().reduce((total, account) => total + accountBalance(data, account), 0);
+  const months = Array.from({length:6}, (_,index) => shiftMonth(selectedMonth,index));
+  const projections = months.map(month => {
+    const summary = totalsFor(buildMonth(data,space,month));
+    const net = summary.income - summary.expense;
+    return '<div class="row"><div><strong>' + esc(monthLabel(month)) +
+      '</strong><small>' + money(summary.expense) + ' en gastos y cuotas</small></div>' +
+      '<strong class="amount ' + (net < 0 ? "negative" : "") + '">' + money(net) + '</strong></div>';
+  }).join("");
+  const pending = rows.filter(row => !row.posted && row.kind !== "transfer");
+  const byStatus = '<div class="row"><span>Ingresos pendientes</span><strong>' + money(totals.pendingIncome) +
+    '</strong></div><div class="row"><span>Pagos pendientes</span><strong>' + money(totals.pendingExpense) +
+    '</strong></div>';
+  return header("Resumen mensual", "Saldo de hoy y dinero libre del mes de pago.", action("+ Movimiento","new-plan","","primary")) +
+    period() + '<div class="cards">' +
+    card("Libre en el mes",totals.income - totals.expense,"Ingresos del mes menos gastos y cuotas",true) +
+    card("Saldo real hoy",real,"Saldos de las cuentas del espacio") +
+    card("Pagos pendientes",totals.pendingExpense,"Gastos y cuotas por confirmar") +
+    '</div><div class="grid">' + panel("Proyección de seis meses",projections) +
+    panel("Pendientes de " + esc(monthLabel(selectedMonth)),byStatus +
+      (pending.slice(0,5).map(row => financialRow(row)).join("") ||
+      '<p class="note">No hay movimientos pendientes en este mes.</p>'),action("Ver movimientos","go-movements")) + '</div>';
+}
+function renderMovements() {
+  const rows = getRows().filter(row => filter === "all" ||
+    (filter === "pending" ? !row.posted : row.posted));
+  return header("Movimientos", "Sueldos, trabajos extra, compras en cuotas y transferencias.",
+    action("+ Movimiento","new-plan","","primary")) + period() +
+    '<div class="toolbar"><label>Estado<select id="filter">' +
+    [["all","Todos"],["pending","Pendientes"],["confirmed","Confirmados"]].map(([value,label]) =>
+      '<option value="' + value + '"' + (filter === value ? " selected" : "") + '>' + label + '</option>').join("") +
+    '</select></label></div>' +
+    panel("Mes de pago · " + esc(monthLabel(selectedMonth)),
+      rows.map(row => financialRow(row,true)).join("") ||
+      '<p class="note">No hay movimientos para este mes. Podés agregar un sueldo, un gasto o una cuota desde el botón superior.</p>');
+}
+function renderAccounts() {
+  const accounts = getAccounts();
+  return header("Cuentas", "Bancos, billeteras virtuales y efectivo.", action("+ Cuenta","new-account","","primary")) +
+    panel("Mis cuentas", accounts.map(account => '<div class="row"><div><strong>' + esc(account.name) +
+    '</strong><small>' + esc(account.type) + ' · Saldo inicial ' + money(account.opening) +
+    (cardsFor(account).length ? ' · Crédito: ' + esc(cardsFor(account).map(card => cardNetworks[card]).join(", ")) : "") +
+    '</small></div><div class="actions"><strong class="amount">' + money(accountBalance(data,account)) +
+    '</strong>' + action("Editar","edit-account",account.id) + '</div></div>').join("") ||
+    '<p class="note">Agregá la cuenta y el saldo con los que querés empezar.</p>');
+}
+function renderGoals() {
+  const goals = data.goals.filter(goal => goal.space === space);
+  return header("Metas", "Seguí cuánto juntaste y cuánto te falta.",action("+ Meta","new-goal","","primary")) +
+    panel("Metas del espacio",goals.map(goal => '<div class="row"><div><strong>' + esc(goal.name) +
+    '</strong><small>' + money(goal.saved) + ' de ' + money(goal.target) +
+    (goal.date ? " · " + esc(goal.date) : "") + '</small></div><div class="actions">' +
+    action("Editar avance","edit-goal",goal.id) + '</div><progress class="bar" aria-label="Avance de ' +
+    esc(goal.name) + '" max="' + goal.target + '" value="' + Math.min(goal.saved,goal.target) + '"></progress></div>').join("") ||
+    '<p class="note">Creá una meta con un monto objetivo y actualizá lo que llevás ahorrado.</p>');
+}
+function render() {
+  if (cloud?.renderScreen()) return;
+  for (const button of document.querySelectorAll(".tab")) {
+    if (button.dataset.view === view) button.setAttribute("aria-current","page");
+    else button.removeAttribute("aria-current");
+  }
+  const spaces = data.spaces.map(item => '<option value="' + item.id + '"' +
+    (item.id === space ? " selected" : "") + '>' + esc(item.name) + '</option>').join("");
+  const toolbar = cloud ? cloud.toolbar(spaces,space) :
+    '<div class="toolbar"><label>Espacio<select id="space">' + spaces +
+    '</select></label><div class="actions">' + action("+ Espacio local","new-space") + '</div></div>';
+  const pages = {dashboard:renderDashboard,movements:renderMovements,accounts:renderAccounts,goals:renderGoals};
+  app.innerHTML = (warning ? '<p class="notice" role="status">' + esc(warning) + '</p>' : "") + toolbar + pages[view]();
+}
+function field(label, control) {
+  return '<label>' + esc(label) + control + '</label>';
+}
+function input(name, value = "", type = "text", attributes = "") {
+  return '<input name="' + name + '" type="' + type + '" value="' + esc(value) + '" ' + attributes + '>';
+}
+function select(name, options, value, emptyLabel = "") {
+  return '<select name="' + name + '">' + optionMarkup(options, value, emptyLabel) + '</select>';
+}
+function optionMarkup(options, value, emptyLabel = "") {
+  return (
+    (emptyLabel ? '<option value="">' + esc(emptyLabel) + '</option>' : "") +
+    options.map(([id,label]) => '<option value="' + esc(id) + '"' + (id === value ? " selected" : "") +
+      '>' + esc(label) + '</option>').join("")
+  );
+}
+function amountInput(name, cents = "", min = "0.01") {
+  return input(name,cents === "" ? "" : cents / 100,"number",'required min="' + min + '" max="999999999999" step="0.01"');
+}
+const cents = value => Math.round(Number(value) * 100);
+function modal(title, content, submit, update = () => {}, remove = null) {
+  editor.innerHTML = '<h2 id="dialog-title">' + esc(title) + '</h2><form><div class="fields">' + content +
+    '</div><p class="error" role="alert" hidden></p><div class="form-footer">' +
+    (remove ? '<button type="button" class="btn danger" name="remove">Eliminar</button>' : "") +
+    '<button type="button" class="btn" name="cancel">Cancelar</button><button class="btn primary">Guardar</button></div></form>';
+  const form = editor.querySelector("form");
+  const showError = message => {
+    const error = form.querySelector(".error");
+    error.textContent = message;
+    error.hidden = false;
+  };
+  form.elements.cancel.onclick = () => editor.close();
+  const finish = async () => {
+    const buttons = form.querySelectorAll("button");
+    for (const button of buttons) button.disabled = true;
+    if (await save()) editor.close();
+    for (const button of buttons) button.disabled = false;
+  };
+  if (remove) form.elements.remove.onclick = async () => {
+    const message = remove();
+    if (message) return showError(message);
+    await finish();
+  };
+  form.oninput = () => update(form);
+  form.onsubmit = async event => {
+    event.preventDefault();
+    const message = submit(Object.fromEntries(new FormData(form)));
+    if (message) return showError(message);
+    await finish();
+  };
+  update(form);
+  editor.showModal();
+}
+function openAccount(account) {
+  const types = accountTypes.map(type => [type,type]);
+  const configured = account ? account.cards ?? Object.keys(cardNetworks) : Object.keys(cardNetworks);
+  const cardOptions = Object.entries(cardNetworks).map(([id,label]) => '<label class="check">' +
+    '<input type="checkbox" name="' + id + '"' + (configured.includes(id) ? " checked" : "") +
+    '> ' + label + ' crédito</label>').join("");
+  modal(account ? "Editar cuenta" : "Agregar cuenta",
+    field("Nombre",input("name",account?.name,"text",'required maxlength="80" list="common-accounts" placeholder="Ej. Mercado Pago"') +
+      datalist("common-accounts",commonAccounts)) +
+    field("Tipo",select("type",types,account?.type)) +
+    field("Saldo inicial",amountInput("opening",account?.opening ?? 0,"-999999999999")) + cardOptions, values => {
+      if (!values.name.trim()) return "Escribí el nombre de la cuenta.";
+      const cards = Object.keys(cardNetworks).filter(id => values.type === "Banco" && values[id]);
+      if (account?.type === "Banco" && values.type !== "Banco" &&
+          (data.plans.some(plan => plan.account === account.id && plan.card) ||
+          Object.values(data.posted).some(entry => entry.cardAccount === account.id))) {
+        return "Esta cuenta tiene movimientos de tarjeta vinculados y debe seguir como Banco.";
+      }
+      const item = {id:account?.id ?? uid(),space,name:values.name.trim(),type:values.type,
+        opening:cents(values.opening),cards};
+      if (account) Object.assign(account,item);
+      else data.accounts.push(item);
+    }, form => {
+      for (const id of Object.keys(cardNetworks)) {
+        form.elements[id].closest("label").hidden = form.elements.type.value !== "Banco";
+      }
+    }, account ? () => {
+      if (data.plans.some(plan => plan.account === account.id || plan.destination === account.id) ||
+          Object.values(data.posted).some(entry => entry.account === account.id || entry.cardAccount === account.id)) {
+        return "Hay movimientos vinculados a esta cuenta.";
+      }
+      data.accounts = data.accounts.filter(item => item.id !== account.id);
+    } : null);
+}
+function paymentOptions(account, plan) {
+  const enabled = cardsFor(account);
+  const savedCard = account && plan?.account === account.id ? plan.card : "";
+  const options = [["","Cuenta bancaria"]];
+  for (const [id,label] of Object.entries(cardNetworks)) {
+    if (enabled.includes(id) || id === savedCard) options.push([id,label + " crédito"]);
+  }
+  return options;
+}
+function isCreditPurchase(kind, card) {
+  return Boolean(card) && (kind === "expense" || kind === "installment");
+}
+function openPlan(plan) {
+  const accounts = getAccounts().map(account => [account.id,account.name]);
+  const postedMonths = plan ? Object.keys(data.posted)
+    .filter(key => key.startsWith(plan.id + "/")).map(key => key.split("/")[1]).sort() : [];
+  const latestPosted = postedMonths.at(-1);
+  const hasPosted = Boolean(latestPosted);
+  const recordedCash = Boolean(plan?.cardCash && hasPosted);
+  const defaultDate = selectedMonth === monthOf(localDate()) ? localDate() : selectedMonth + "-01";
+  const kindOptions = hasPosted ? [[plan.kind,kinds[plan.kind]]] : Object.entries(kinds);
+  const destinationOptions = hasPosted && plan.kind === "transfer" ? accounts.filter(([id]) => id === plan.destination) : accounts;
+  const firstLabel = plan?.kind === "installment" ? "Primer vencimiento" : "Fecha prevista";
+  const initialBank = getAccounts().find(account => account.id === plan?.account);
+  const oldScheduledCredit = !hasPosted && plan?.kind === "expense" && plan.card && !plan.cardCash;
+  const initialMode = oldScheduledCredit ? "scheduled" : plan?.kind === "installment" ? "installments" : "cash";
+  const modes = [["cash","Al contado"],["installments","En cuotas"]];
+  if (oldScheduledCredit) modes.push(["scheduled","Mantener el vencimiento cargado"]);
+  modal(plan ? "Editar movimiento" : "Agregar movimiento",
+    field("Tipo",select("kind",kindOptions,plan?.kind ?? "expense")) +
+    field("Concepto",input("name",plan?.name,"text",'required maxlength="90" list="salaries"') +
+      datalist("salaries",salaries)) +
+    field("Cuenta",select("account",accounts,plan?.account,"Elegir al confirmar")) +
+    field("Medio de pago",select("card",paymentOptions(initialBank,plan),plan?.card)) +
+    field("Forma de pago",select("cardMode",recordedCash ? [modes[0]] : modes,initialMode)) +
+    field("Cuenta destino",select("destination",destinationOptions,plan?.destination,"Elegir cuenta")) +
+    field("Cantidad de cuotas",input("count",plan?.kind === "installment" ? plan.count : 2,"number",'min="1" max="120" step="1"')) +
+    field("Importe",amountInput("amount",plan?.amount)) +
+    field(firstLabel,input("date",plan?.date ?? defaultDate,"date",'required' + (hasPosted ? " readonly" : ""))) +
+    field("Fecha de consumo (opcional)",input("consumed",plan?.consumed,"date")) +
+    field("Categoría",input("category",plan?.category,"text",'maxlength="60" list="categories"') +
+      datalist("categories",categories)) +
+    field("Último mes (opcional)",input("end",plan?.end,"month")), values => {
+      if (!values.name.trim()) return "Escribí un concepto.";
+      const bank = getAccounts().find(account => account.id === values.account);
+      if (values.card && (bank?.type !== "Banco" ||
+          !paymentOptions(bank,plan).some(([network]) => network === values.card))) {
+        return "Elegí una tarjeta de crédito disponible para ese banco.";
+      }
+      if (recordedCash && !values.card) return "Elegí la tarjeta de crédito de la compra.";
+      const usesCreditMode = isCreditPurchase(values.kind, values.card) && !hasPosted;
+      const cardCash = recordedCash || (usesCreditMode && values.cardMode === "cash");
+      const installments = usesCreditMode ? values.cardMode === "installments" : values.kind === "installment";
+      const kind = usesCreditMode ? (installments ? "installment" : "expense") : values.kind;
+      const date = cardCash ? (recordedCash ? plan.date : localDate()) : values.date;
+      if (values.kind === "transfer" && (!values.account || !values.destination || values.account === values.destination)) {
+        return "Elegí dos cuentas diferentes para la transferencia.";
+      }
+      if (values.end && values.end < monthOf(date)) return "El último mes debe ser igual o posterior al primero.";
+      if (latestPosted && values.end && values.end < latestPosted) return "El último mes debe incluir los movimientos confirmados.";
+      if (latestPosted && installments && Number(values.count) <= monthDistance(monthOf(date),latestPosted)) {
+        return "La cantidad de cuotas debe incluir los pagos confirmados.";
+      }
+      const item = {
+        id:plan?.id ?? uid(),space,kind,name:values.name.trim(),amount:cents(values.amount),
+        date,account:values.account,card:values.card || "",cardCash,destination:values.destination || "",
+        count:installments ? Number(values.count) : 1,consumed:cardCash ? "" : values.consumed ?? "",
+        end:values.end || "",
+        category:values.category?.trim() || ""
+      };
+      if (plan) Object.assign(plan,item);
+      else data.plans.push(item);
+      if (cardCash) {
+        const month = monthOf(date);
+        data.posted[item.id + "/" + month] = {
+          date,amount:item.amount,account:item.account,card:item.card,cardAccount:item.account
+        };
+        selectedMonth = month;
+        if (filter === "pending") filter = "all";
+      }
+    }, form => {
+      const kind = form.elements.kind.value;
+      const bank = getAccounts().find(account => account.id === form.elements.account.value);
+      const showPayment = bank?.type === "Banco" && !incomeKinds.has(kind) && kind !== "transfer";
+      const card = form.elements.card;
+      if (showPayment) {
+        const options = paymentOptions(bank,plan);
+        const current = card.value;
+        if (!options.some(([network]) => network === current) ||
+            Array.from(card.options, option => option.value).join(",") !== options.map(([network]) => network).join(",")) {
+          card.innerHTML = optionMarkup(options,current);
+        }
+      } else {
+        card.value = "";
+      }
+      const usesCreditMode = isCreditPurchase(kind,card.value) && !hasPosted;
+      const mode = form.elements.cardMode;
+      if (usesCreditMode && form.dataset.paymentKind !== kind) {
+        mode.value = kind === "installment" ? "installments" : initialMode === "scheduled" ? "scheduled" : "cash";
+      }
+      form.dataset.paymentKind = usesCreditMode ? kind : "";
+      const cardCash = recordedCash || (usesCreditMode && mode.value === "cash");
+      const installments = usesCreditMode ? mode.value === "installments" : kind === "installment";
+      for (const [name, show] of Object.entries({
+        destination:kind === "transfer",count:installments,cardMode:usesCreditMode || recordedCash,date:!cardCash,
+        consumed:!cardCash && (installments || kind === "expense" || Boolean(card.value)),end:recurringKinds.has(kind),
+        category:kind !== "transfer",card:showPayment
+      })) {
+        form.elements[name].closest("label").hidden = !show;
+        form.elements[name].disabled = !show;
+      }
+      form.elements.count.required = installments;
+      form.elements.amount.closest("label").firstChild.nodeValue = installments ? "Importe de cada cuota" : "Importe";
+      form.elements.date.closest("label").firstChild.nodeValue = installments ? "Primer vencimiento" :
+        card.value ? "Vencimiento de la tarjeta" : "Fecha prevista";
+    }, plan && (!hasPosted || recordedCash) ? () => {
+      if (recordedCash) delete data.posted[plan.id + "/" + monthOf(plan.date)];
+      data.plans = data.plans.filter(item => item.id !== plan.id);
+    } : null);
+}
+function confirmRow(key) {
+  const row = getRows().find(item => item.key === key);
+  if (!row || row.posted) return;
+  const accounts = getAccounts().map(account => [account.id,account.name]);
+  const income = incomeKinds.has(row.kind);
+  const title = row.card ? "Registrar pago de " + cardNetworks[row.card] :
+    income ? "Confirmar cobro" : row.kind === "transfer" ? "Confirmar transferencia" : "Confirmar pago";
+  modal(title,
+    field("Importe real",amountInput("amount",row.amount)) +
+    field("Fecha real",input("date",row.date > localDate() ? localDate() : row.date,"date",'required max="' + localDate() + '"')) +
+    field(row.card ? "Cuenta desde la que pagaste" : "Cuenta",select("account",accounts,row.account,"Elegir cuenta")), values => {
+      const plan = data.plans.find(item => item.id === row.id);
+      if (!values.account) return "Elegí una cuenta. Podés crearla desde Cuentas.";
+      if (row.kind === "transfer" && values.account === plan.destination) {
+        return "La cuenta de origen debe ser diferente de la cuenta destino.";
+      }
+      data.posted[key] = {amount:cents(values.amount),date:values.date,account:values.account,
+        card:row.card,cardAccount:row.cardAccount};
+    });
+}
+function openGoal(goal) {
+  modal(goal ? "Editar meta" : "Crear meta",
+    field("Nombre",input("name",goal?.name,"text",'required maxlength="80"')) +
+    field("Objetivo",amountInput("target",goal?.target)) +
+    field("Ahorrado",amountInput("saved",goal?.saved ?? 0,"0")) +
+    field("Fecha objetivo",input("date",goal?.date,"date")), values => {
+      if (!values.name.trim()) return "Escribí un nombre para la meta.";
+      const item = {id:goal?.id ?? uid(),space,name:values.name.trim(),date:values.date,
+        target:cents(values.target),saved:cents(values.saved)};
+      if (goal) Object.assign(goal,item);
+      else data.goals.push(item);
+    }, undefined, goal ? () => { data.goals = data.goals.filter(item => item.id !== goal.id); } : null);
+}
+function openSpace() {
+  modal("Crear espacio local",
+    field("Nombre",input("name","","text",'required maxlength="60" placeholder="Ej. Casa"')), values => {
+      if (!values.name.trim()) return "Escribí un nombre para el espacio.";
+      const item = {id:uid(),name:values.name.trim()};
+      data.spaces.push(item);
+      space = item.id;
+    });
+}
+const handlers = {
+  previous:() => {selectedMonth = shiftMonth(selectedMonth,-1); render();},
+  next:() => {selectedMonth = shiftMonth(selectedMonth,1); render();},
+  today:() => {selectedMonth = monthOf(localDate()); render();},
+  "go-movements":() => { view = "movements"; render(); },
+  "new-plan":() => openPlan(),
+  "edit-plan":id => openPlan(data.plans.find(item => item.id === id)),
+  "new-account":() => openAccount(),
+  "edit-account":id => openAccount(data.accounts.find(item => item.id === id)),
+  "new-goal":() => openGoal(),
+  "edit-goal":id => openGoal(data.goals.find(item => item.id === id)),
+  "new-space":openSpace,
+  confirm:confirmRow,
+  revert:key => {
+    if (window.confirm("¿Volver a marcar el movimiento como pendiente?")) {
+      delete data.posted[key];
+      save();
+    }
+  }
+};
+document.getElementById("nav").addEventListener("click", event => {
+  const button = event.target.closest("[data-view]");
+  if (!button) return;
+  view = button.dataset.view;
+  cloud?.leaveTools();
+  render();
+});
+app.addEventListener("click", event => {
+  const button = event.target.closest("[data-action]");
+  if (button) handlers[button.dataset.action](button.dataset.id);
+});
+app.addEventListener("change", event => {
+  if (event.target.id === "period" && event.target.value) selectedMonth = event.target.value;
+  if (event.target.id === "filter") filter = event.target.value;
+  if (event.target.id === "space") {
+    if (cloud) cloud.select(event.target.value);
+    else space = event.target.value;
+  }
+  render();
+});
+window.financeApp = {
+  app,editor,render,esc,panel,
+  connect(adapter) { cloud = adapter; },
+  setSpace(zones,active) {
+    space = active?.id ?? "personal";
+    data = clean();
+    data.spaces = zones.map(zone => ({id:zone.id,name:zone.name}));
+    if (active) {
+      for (const list of ["accounts","plans","goals"]) {
+        data[list] = active.snapshot[list].map(item => ({...item,space}));
+      }
+      data.posted = structuredClone(active.snapshot.posted);
+    }
+  },
+  showDashboard() { view = "dashboard"; },
+  lock(locked) {
+    document.body.classList.toggle("portal-locked",locked);
+    document.getElementById("storage-label").textContent = "Datos sincronizados · Pesos argentinos";
+  }
+};
+if (expectsCloud) app.innerHTML = '<section class="panel"><p>Cargando el portal…</p></section>';
+else render();
+</script>
+</body>
+</html>
