@@ -570,6 +570,7 @@ app.addEventListener("click", event => {
   if (button) handlers[button.dataset.action](button.dataset.id);
 });
 app.addEventListener("change", event => {
+  if (!["period","filter","space"].includes(event.target.id)) return;
   if (event.target.id === "period" && event.target.value) selectedMonth = event.target.value;
   if (event.target.id === "filter") filter = event.target.value;
   if (event.target.id === "space") {
