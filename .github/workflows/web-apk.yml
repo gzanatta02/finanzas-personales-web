@@ -98,10 +98,12 @@ jobs:
           distribution: temurin
           java-version: '21'
       - if: inputs.build_apk
+        uses: android-actions/setup-android@v4
+        with:
+          packages: 'platform-tools platforms;android-36 build-tools;36.0.0'
+      - if: inputs.build_apk
         name: Preparar Android
-        run: |
-          sdkmanager "platforms;android-36" "build-tools;36.0.0"
-          npx --no-install cap add android
+        run: npx --no-install cap add android
       - if: inputs.build_apk
         name: Compilar APK de prueba
         working-directory: android
