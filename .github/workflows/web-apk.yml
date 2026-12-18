@@ -1,0 +1,136 @@
+name: Web y APK
+
+on:
+  workflow_dispatch:
+    inputs:
+      publish_pages:
+        description: Publicar la versión web en GitHub Pages
+        type: boolean
+        default: true
+      build_apk:
+        description: Generar el APK Android de prueba
+        type: boolean
+        default: true
+      local_apk:
+        description: Probar el APK con datos locales y sin Supabase
+        type: boolean
+        default: false
+
+permissions:
+  contents: read
+
+concurrency:
+  group: finanzas-web-apk
+  cancel-in-progress: false
+
+jobs:
+  database-test:
+    runs-on: ubuntu-24.04
+    services:
+      postgres:
+        image: postgres:17
+        env:
+          POSTGRES_PASSWORD: test-only
+        options: --health-cmd pg_isready --health-interval 5s --health-timeout 4s --health-retries 10
+    steps:
+      - uses: actions/checkout@v6
+      - name: Verificar permisos y concurrencia en PostgreSQL
+        env:
+          POSTGRES_CONTAINER: ${{ job.services.postgres.id }}
+        run: |
+          cat scripts/test-auth-fixture.sql supabase/migrations/*.sql scripts/test-database.sql |
+            docker exec -i "$POSTGRES_CONTAINER" psql -U postgres -v ON_ERROR_STOP=1
+  build:
+    if: inputs.publish_pages || inputs.build_apk
+    runs-on: ubuntu-24.04
+    env:
+      SUPABASE_URL: ${{ vars.SUPABASE_URL }}
+      SUPABASE_PUBLISHABLE_KEY: ${{ vars.SUPABASE_PUBLISHABLE_KEY }}
+      PUBLIC_APP_URL: ${{ vars.PUBLIC_APP_URL }}
+    steps:
+      - uses: actions/checkout@v6
+      - uses: actions/setup-node@v6
+        with:
+          node-version: '24'
+      - run: npm install --no-audit --no-fund
+      - run: npm test
+      - name: Generar versión sincronizada
+        if: inputs.publish_pages || !inputs.local_apk
+        run: npm run build
+      - name: Empaquetar la web para Android
+        if: inputs.build_apk && !inputs.local_apk
+        uses: actions/upload-artifact@v6
+        with:
+          name: web-build-android
+          path: dist
+          retention-days: 1
+      - if: inputs.publish_pages
+        uses: actions/upload-pages-artifact@v3
+        with:
+          path: dist
+      - name: Generar versión local para Android
+        if: inputs.build_apk && inputs.local_apk
+        run: npm run demo
+      - name: Empaquetar la versión local para Android
+        if: inputs.build_apk && inputs.local_apk
+        uses: actions/upload-artifact@v6
+        with:
+          name: web-build-android
+          path: dist
+          retention-days: 1
+  android:
+    if: inputs.build_apk
+    needs: [build, database-test]
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v6
+      - uses: actions/setup-node@v6
+        with:
+          node-version: '24'
+      - run: npm install --no-audit --no-fund
+      - uses: actions/download-artifact@v6
+        with:
+          name: web-build-android
+          path: dist
+      - if: inputs.build_apk
+        uses: actions/setup-java@v5
+        with:
+          distribution: temurin
+          java-version: '21'
+      - if: inputs.build_apk
+        name: Preparar Android
+        run: |
+          sdkmanager "platforms;android-36" "build-tools;36.0.0"
+          npx --no-install cap add android
+      - if: inputs.build_apk
+        name: Compilar APK de prueba
+        working-directory: android
+        run: ./gradlew --no-daemon assembleDebug
+      - name: Dar un nombre al APK
+        env:
+          LOCAL_APK: ${{ inputs.local_apk }}
+        run: |
+          if [ "$LOCAL_APK" = true ]; then
+            mv android/app/build/outputs/apk/debug/app-debug.apk finanzas-prueba-local.apk
+          else
+            mv android/app/build/outputs/apk/debug/app-debug.apk finanzas-prueba-sincronizada.apk
+          fi
+      - if: inputs.build_apk
+        uses: actions/upload-artifact@v6
+        with:
+          name: finanzas-personales-apk
+          path: finanzas-prueba-*.apk
+          if-no-files-found: error
+  deploy:
+    if: inputs.publish_pages
+    needs: [build, database-test]
+    runs-on: ubuntu-24.04
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@v4
